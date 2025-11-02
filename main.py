@@ -42,7 +42,10 @@ Command list:
 
 def command_handler_add(book, *args):
     name, phone, birthday = safe_args(3, *args)
-    record = Record(name)
+    record = book.find(name, silent=True)
+
+    if not record:
+        record = Record(name)
     if phone:
         record.add_phone(phone)
     if birthday:

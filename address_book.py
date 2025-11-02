@@ -112,9 +112,12 @@ class AddressBook(UserDict):
     def add_record(self, record):
         self.data[record.name.value] = record
 
-    def find(self, name):
+    def find(self, name, silent = False):
         if name in self.data:
             return self.data[name]
+
+        if silent:
+            return None
 
         raise ValueError(f'Contact `{name}` not found.')
 
